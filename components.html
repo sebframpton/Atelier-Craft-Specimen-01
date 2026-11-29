@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components — Atelier OKLCH Token &amp; State Gallery</title>
+  <meta name="description" content="Live gallery of Atelier OKLCH semantic tokens, interactive component states (loading, empty, error, disabled), and accessibility controls." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/layout.css" />
+  <link rel="stylesheet" href="./src/styles/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div class="grid-overlay" id="grid-overlay" data-visible="false" aria-hidden="true">
+    <div class="container grid-overlay__inner">
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <a class="masthead__brand" href="./index.html">
+        <span class="masthead__title">Atelier</span>
+        <span class="font-mono-label">Components</span>
+      </a>
+
+      <nav class="masthead__nav" aria-label="Primary sections">
+        <a href="./index.html">← Specimen 01</a>
+        <a href="./case-study.html">Case Study</a>
+        <a href="./prompt-lab.html">Prompt Lab</a>
+        <a href="#tokens">OKLCH Tokens</a>
+        <a href="#state-matrix">State Matrix</a>
+      </nav>
+
+      <div class="masthead__controls">
+        <button class="btn btn--secondary btn--compact" id="open-palette" type="button" title="Open Command Palette (Ctrl+K or /)">
+          Cmd+K
+        </button>
+        <button class="btn btn--secondary btn--compact" id="toggle-grid" type="button" aria-pressed="false" title="Toggle 12-column grid overlay (G)">
+          Grid [G]
+        </button>
+        <button class="btn btn--secondary btn--compact" id="toggle-theme" type="button" aria-pressed="false">
+          Dark Ink
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="band" id="tokens">
+      <div class="container">
+        <header class="section-header measure-prose">
+          <span class="font-mono-label">01 / Semantic Token Inventory</span>
+          <h1 class="font-display hero__title">Live OKLCH <em>design tokens</em>.</h1>
+          <p class="hero__lead">
+            Every surface, border, and semantic state is bound to <code>tokens.css</code>. Toggle Dark Ink in the masthead to verify contrast parity across all swatches.
+          </p>
+        </header>
+
+        <div class="editorial-grid">
+          <div class="col-span-4 sandbox">
+            <span class="font-mono-label">Surfaces (60 / 30)</span>
+            <ul class="specimen-card__list">
+              <li><span>--surface-canvas</span><span class="badge" style="background: var(--surface-canvas); border: 1px solid var(--border-strong);">Canvas</span></li>
+              <li><span>--surface-elevated</span><span class="badge" style="background: var(--surface-elevated); border: 1px solid var(--border-strong);">Elevated</span></li>
+              <li><span>--surface-sunken</span><span class="badge" style="background: var(--surface-sunken); border: 1px solid var(--border-strong);">Sunken</span></li>
+            </ul>
+          </div>
+
+          <div class="col-span-4 sandbox">
+            <span class="font-mono-label">Focal &amp; Technical Ink</span>
+            <ul class="specimen-card__list">
+              <li><span>--accent-primary</span><span class="badge" style="background: var(--accent-primary); color: var(--ink-on-accent);">Vermilion</span></li>
+              <li><span>--ink-blueprint</span><span class="badge badge--blueprint">Blueprint</span></li>
+              <li><span>--ink-muted</span><span class="font-mono-label">Lc &gt;= 75</span></li>
+            </ul>
+          </div>
+
+          <div class="col-span-4 sandbox">
+            <span class="font-mono-label">Semantic Status (WCAG AA)</span>
+            <ul class="specimen-card__list">
+              <li><span>--status-success</span><span class="badge badge--ok">Pass</span></li>
+              <li><span>--status-warning</span><span class="badge badge--warn">Caution</span></li>
+              <li><span>--status-danger</span><span class="badge badge--error">Blocked</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--sunken" id="state-matrix">
+      <div class="container editorial-grid">
+        <div class="col-span-5">
+          <span class="font-mono-label">02 / Component Resilience</span>
+          <h2 class="font-display section-header__title">All five UI states</h2>
+          <p class="measure-narrow text-secondary">
+            Per <code>.agent/rules/design-system.md</code>, every interactive module must handle <code>ready</code>, <code>loading</code>, <code>empty</code>, <code>error</code>, and <code>disabled</code> states cleanly.
+          </p>
+        </div>
+
+        <div class="col-span-7 sandbox">
+          <div class="sandbox__header">
+            <h3 class="sandbox__title">State Switcher</h3>
+            <div class="segmented" role="group" aria-label="Component state selector">
+              <button class="segmented__btn" type="button" data-cstate="ready" aria-pressed="true">Ready</button>
+              <button class="segmented__btn" type="button" data-cstate="loading" aria-pressed="false">Loading</button>
+              <button class="segmented__btn" type="button" data-cstate="empty" aria-pressed="false">Empty</button>
+              <button class="segmented__btn" type="button" data-cstate="error" aria-pressed="false">Error</button>
+              <button class="segmented__btn" type="button" data-cstate="disabled" aria-pressed="false">Disabled</button>
+            </div>
+          </div>
+
+          <div class="edge-box" id="cstate-box" aria-live="polite">
+            <div class="edge-box__row">
+              <span class="edge-box__name">Production Token Bundle</span>
+              <span class="badge badge--ok">Ready</span>
+            </div>
+            <p class="specimen-card__copy">All 41 semantic tokens verified at &gt;= 4.5:1 contrast.</p>
+            <div>
+              <button class="btn btn--primary" id="cstate-btn" type="button">Deploy Tokens</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="monument-footer">
+    <div class="container">
+      <div class="monument-footer__wordmark">Atelier.</div>
+      <div class="monument-footer__grid">
+        <div>
+          <p class="measure-narrow">
+            Components — Live OKLCH token swatches &amp; state resilience gallery.
+          </p>
+        </div>
+        <div>
+          <p class="font-mono-label monument-footer__heading">Pages</p>
+          <p><a href="./index.html">Specimen 01 (Home)</a></p>
+          <p><a href="./case-study.html">Case Study 01</a></p>
+          <p><a href="./prompt-lab.html">Prompt Lab</a></p>
+          <p><a href="./components.html">Components</a></p>
+        </div>
+        <div>
+          <p class="font-mono-label monument-footer__heading">QA</p>
+          <p><code>node scripts/verify.mjs</code></p>
+          <p>Press [Cmd+K] for palette</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="palette-dialog" id="cmd-palette" aria-label="Command Palette">
+    <div class="palette-head">
+      <span class="font-mono-label">CMD</span>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Jump to section, toggle theme, or switch pages..." autocomplete="off" />
+      <button class="btn btn--secondary btn--compact" id="palette-close" type="button">Esc</button>
+    </div>
+    <ul class="palette-list" id="palette-list" role="listbox" aria-label="Commands"></ul>
+  </dialog>
+
+  <script defer src="./src/scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prompt Lab — Atelier Self-Evolving Prompt Compiler</title>
+  <meta name="description" content="Interactive prompt enrichment and evolution workbench combining design system tokens, hard-lint bans, and resolved audit guardrails." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/layout.css" />
+  <link rel="stylesheet" href="./src/styles/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div class="grid-overlay" id="grid-overlay" data-visible="false" aria-hidden="true">
+    <div class="container grid-overlay__inner">
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <a class="masthead__brand" href="./index.html">
+        <span class="masthead__title">Atelier</span>
+        <span class="font-mono-label">Prompt Lab</span>
+      </a>
+
+      <nav class="masthead__nav" aria-label="Primary sections">
+        <a href="./index.html">← Specimen 01</a>
+        <a href="./case-study.html">Case Study</a>
+        <a href="./components.html">Components</a>
+        <a href="#compiler">Prompt Compiler</a>
+        <a href="#evolution-log">Evolution Log</a>
+      </nav>
+
+      <div class="masthead__controls">
+        <button class="btn btn--secondary btn--compact" id="open-palette" type="button" title="Open Command Palette (Ctrl+K or /)">
+          Cmd+K
+        </button>
+        <button class="btn btn--secondary btn--compact" id="toggle-grid" type="button" aria-pressed="false" title="Toggle 12-column grid overlay (G)">
+          Grid [G]
+        </button>
+        <button class="btn btn--secondary btn--compact" id="toggle-theme" type="button" aria-pressed="false">
+          Dark Ink
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="band" id="compiler">
+      <div class="container">
+        <header class="section-header measure-prose">
+          <span class="font-mono-label">01 / Self-Evolving Prompt Compiler</span>
+          <h1 class="font-display hero__title">Enrich raw tasks with <em>learned</em> guardrails.</h1>
+          <p class="hero__lead">
+            Static prompts repeat yesterday's bugs. Toggle the active guardrail packs below—each distilled from real <code>ux-audit</code>, <code>4C</code> contrast, and <code>studio-lint</code> catches—to compile a lean, zero-slop agent prompt.
+          </p>
+        </header>
+
+        <div class="studio-grid">
+          <div class="sandbox">
+            <div class="sandbox__header">
+              <h2 class="sandbox__title">1. Raw Task &amp; Mode</h2>
+              <div class="segmented" role="group" aria-label="Prompt mode">
+                <button class="segmented__btn" type="button" data-pmode="ui" aria-pressed="true">UI Build</button>
+                <button class="segmented__btn" type="button" data-pmode="wireframe" aria-pressed="false">Wireframe</button>
+                <button class="segmented__btn" type="button" data-pmode="audit" aria-pressed="false">UX Audit</button>
+              </div>
+            </div>
+
+            <label class="font-mono-label" for="pl-raw">Raw User Prompt</label>
+            <textarea class="prompt-textarea" id="pl-raw" rows="4">Build a fixed-scope pricing comparison section with interactive billing toggle and edge-case states.</textarea>
+
+            <span class="font-mono-label">Active Guardrail Packs</span>
+            <ul class="checklist" id="pl-packs">
+              <li class="checklist__item"><input type="checkbox" id="pk-tokens" data-pack="tokens" checked /><label for="pk-tokens"><span class="checklist__title">OKLCH Tokens &amp; Zero-Hex</span><span class="checklist__desc">Bind surfaces, ink, and Blueprint accents to tokens.css; zero raw hex.</span></label></li>
+              <li class="checklist__item"><input type="checkbox" id="pk-contrast" data-pack="contrast" checked /><label for="pk-contrast"><span class="checklist__title">4C Contrast &amp; Typography</span><span class="checklist__desc">WCAG >= 4.5:1, APCA Lc >= 75, no faux-bolding, tabular-nums on live counters.</span></label></li>
+              <li class="checklist__item"><input type="checkbox" id="pk-static" data-pack="static" checked /><label for="pk-static"><span class="checklist__title">Static file:// &amp; Mobile Safety</span><span class="checklist__desc">Use defer + IIFE (no type="module"), overflow-x: clip, and >= 44px mobile targets.</span></label></li>
+              <li class="checklist__item"><input type="checkbox" id="pk-craft" data-pack="craft" /><label for="pk-craft"><span class="checklist__title">4D SVG &amp; Anti-Slop Copy</span><span class="checklist__desc">Bespoke SVG schematics (--diagram-*), 56ch–68ch measure, zero AI clichés.</span></label></li>
+            </ul>
+          </div>
+
+          <div class="sandbox">
+            <div class="sandbox__header">
+              <div>
+                <span class="font-mono-label">2. Compiled Output</span>
+                <h2 class="sandbox__title">Enriched Agent Prompt</h2>
+              </div>
+              <span class="badge badge--blueprint tabular-nums" id="pl-stats">~0 tokens</span>
+            </div>
+
+            <pre class="code-block" id="pl-output"></pre>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+              <button class="btn btn--primary" id="pl-copy" type="button">Copy Enriched Prompt</button>
+              <button class="btn btn--secondary" id="pl-add-guard" type="button">+ Capture New Guardrail</button>
+            </div>
+            <span class="font-mono-label" id="pl-copy-msg" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--sunken" id="evolution-log">
+      <div class="container">
+        <header class="section-header measure-prose">
+          <span class="font-mono-label">02 / Closed-Loop Memory</span>
+          <h2 class="font-display section-header__title">Session Evolution Log</h2>
+          <p>
+            Every time a real bug or critique surfaces, <code>scripts/enrich-prompt.mjs --log-lesson</code> promotes it into <code>.agent/rules/learned-guards.md</code> so future runs start smarter.
+          </p>
+        </header>
+
+        <div class="archive-index" id="pl-log-list">
+          <div class="archive-row">
+            <button class="archive-row__trigger" type="button" aria-expanded="false" aria-controls="evo-1">
+              <span class="archive-row__index">01 /</span>
+              <span class="archive-row__name">File Protocol CORS Guard</span>
+              <span class="archive-row__tag">Logged to Agents Brain · defer + IIFE</span>
+              <span class="archive-row__chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="archive-row__body" id="evo-1" hidden>
+              <code>&lt;script type="module"&gt;</code> is blocked by browser CORS when opening HTML via <code>file://</code>. All static builds now enforce <code>&lt;script defer&gt;</code> + IIFE.
+            </div>
+          </div>
+          <div class="archive-row">
+            <button class="archive-row__trigger" type="button" aria-expanded="false" aria-controls="evo-2">
+              <span class="archive-row__index">02 /</span>
+              <span class="archive-row__name">Multi-Page Selector Isolation</span>
+              <span class="archive-row__tag">Caught in Browser Audit · case-study.html</span>
+              <span class="archive-row__chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="archive-row__body" id="evo-2" hidden>
+              Shared scripts must scope page-specific selectors (e.g. <code>#audit-list .checklist__item</code>) and guard optional DOM nodes before writing properties.
+            </div>
+          </div>
+          <div class="archive-row">
+            <button class="archive-row__trigger" type="button" aria-expanded="false" aria-controls="evo-3">
+              <span class="archive-row__index">03 /</span>
+              <span class="archive-row__name">APCA Warning &amp; Footer Parity</span>
+              <span class="archive-row__tag">Caught by Visual Craft Critic 4C</span>
+              <span class="archive-row__chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="archive-row__body" id="evo-3" hidden>
+              Light-mode warning badges were tightened from 3.44:1 to &gt;= 5.1:1, and <code>.monument-footer</code> moved to dedicated dark tokens so Dark mode never inverts to white.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="monument-footer">
+    <div class="container">
+      <div class="monument-footer__wordmark">Atelier.</div>
+      <div class="monument-footer__grid">
+        <div>
+          <p class="measure-narrow">
+            Prompt Lab — Self-evolving prompt compiler &amp; guardrail registry for Atelier.
+          </p>
+        </div>
+        <div>
+          <p class="font-mono-label monument-footer__heading">Pages</p>
+          <p><a href="./index.html">Specimen 01 (Home)</a></p>
+          <p><a href="./case-study.html">Case Study 01</a></p>
+          <p><a href="./prompt-lab.html">Prompt Lab</a></p>
+        </div>
+        <div>
+          <p class="font-mono-label monument-footer__heading">CLI</p>
+          <p><code>node scripts/enrich-prompt.mjs</code></p>
+          <p>Press [Cmd+K] for palette</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="palette-dialog" id="cmd-palette" aria-label="Command Palette">
+    <div class="palette-head">
+      <span class="font-mono-label">CMD</span>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Jump to section, toggle theme, or switch pages..." autocomplete="off" />
+      <button class="btn btn--secondary btn--compact" id="palette-close" type="button">Esc</button>
+    </div>
+    <ul class="palette-list" id="palette-list" role="listbox" aria-label="Commands"></ul>
+  </dialog>
+
+  <script defer src="./src/scripts/app.js"></script>
+</body>
+</html>

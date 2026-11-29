@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Specimen 01 — UI/UX Craft &amp; Anti-Slop Field Manual</title>
+  <meta name="description" content="An interactive UI/UX specimen demonstrating visual hierarchy, OKLCH color restraint, typographic contrast, and concrete rules to avoid AI slop website builds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/layout.css" />
+  <link rel="stylesheet" href="./src/styles/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Inspectable 12-Column Grid Overlay -->
+  <div class="grid-overlay" id="grid-overlay" data-visible="false" aria-hidden="true">
+    <div class="container grid-overlay__inner">
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+    </div>
+  </div>
+
+  <!-- Band 1: Quiet Sticky Masthead -->
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <a class="masthead__brand" href="#top">
+        <span class="masthead__title">Atelier</span>
+        <span class="font-mono-label">Specimen 01</span>
+      </a>
+
+      <nav class="masthead__nav" aria-label="Primary sections">
+        <a href="#laws">Structural Laws</a>
+        <a href="#contrast-studio">OKLCH Studio</a>
+        <a href="#workbench">De-Slop Workbench</a>
+        <a href="#archive">Awwwards Anatomy</a>
+        <a href="#checklist">9-Pass Audit</a>
+        <a href="./case-study.html">Case Study</a>
+        <a href="./components.html">Components</a>
+        <a href="./prompt-lab.html">Prompt Lab →</a>
+      </nav>
+
+      <div class="masthead__controls">
+        <button class="btn btn--secondary btn--compact" id="open-palette" type="button" title="Open Command Palette (Ctrl+K or /)">
+          Cmd+K
+        </button>
+        <button class="btn btn--secondary btn--compact" id="toggle-grid" type="button" aria-pressed="false" title="Toggle 12-column grid overlay (G)">
+          Grid [G]
+        </button>
+        <button class="btn btn--secondary btn--compact" id="toggle-theme" type="button" aria-pressed="false">
+          Dark Ink
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Band 2: Asymmetric 7/5 Split Hero -->
+    <section class="band" id="top">
+      <div class="container editorial-grid">
+        <div class="col-span-7">
+          <div class="hero__eyebrow">
+            <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+            <span class="font-mono-label">2026 UI/UX Craft Field Manual</span>
+          </div>
+
+          <h1 class="font-display hero__title">
+            Stop shipping <em>statistical</em> websites.
+          </h1>
+
+          <p class="hero__lead measure-prose">
+            Generative tools converge on the statistical average of the web: centered hero stacks, purple-to-blue gradients, uniform Inter weights, and hollow marketing copy. Good interface craft is the discipline of deliberate constraint.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#workbench">Inspect De-Slop Workbench</a>
+            <a class="btn btn--secondary" href="#checklist">Run 9-Pass Ship Audit</a>
+          </div>
+
+          <div class="hero__metrics">
+            <div>
+              <div class="metric__value">56–68ch</div>
+              <div class="metric__label">Target prose reading measure</div>
+            </div>
+            <div>
+              <div class="metric__value">60 / 30 / 10</div>
+              <div class="metric__label">Canvas, structure, accent ratio</div>
+            </div>
+            <div>
+              <div class="metric__value">0 hex</div>
+              <div class="metric__label">Semantic OKLCH tokens only</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Slop vs. Craft Specimen -->
+        <aside class="col-span-5" aria-label="Interactive Slop vs. Craft comparison">
+          <div class="specimen-shell">
+            <div class="specimen-shell__bar">
+              <span class="font-mono-label">Live Specimen</span>
+              <div class="segmented" role="group" aria-label="Specimen rendering mode">
+                <button class="segmented__btn" id="mode-craft" type="button" aria-pressed="true">Craft</button>
+                <button class="segmented__btn" id="mode-slop" type="button" aria-pressed="false">AI Slop</button>
+              </div>
+            </div>
+
+            <div class="specimen-stage" id="specimen-stage" data-mode="craft">
+              <article class="specimen-card">
+                <div class="specimen-card__tag" id="spec-tag">Fixed Scope · 10 Days</div>
+                <h2 class="specimen-card__heading" id="spec-heading">Design System &amp; Production Build</h2>
+                <p class="specimen-card__copy" id="spec-copy">
+                  One audited component library, semantic OKLCH tokens, and WCAG AA contrast verified across mobile and desktop.
+                </p>
+                <ul class="specimen-card__list" id="spec-list">
+                  <li><span>Token Architecture</span><span>OKLCH + clamp()</span></li>
+                  <li><span>Accessibility Target</span><span>WCAG 2.2 AA</span></li>
+                  <li><span>Motion Budget</span><span>transform / opacity</span></li>
+                </ul>
+                <button class="btn btn--primary specimen-card__cta" id="spec-cta" type="button">
+                  Book Technical Review
+                </button>
+              </article>
+            </div>
+
+            <div class="specimen-diag" id="specimen-diag">
+              <strong>Craft diagnosis:</strong> Display serif contrasts with sans body, 1px hairline borders replace drop-shadow blur, and specific deliverables replace vague adjectives.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Awwwards Pattern 01: Kinetic Editorial Marquee Ribbon -->
+    <div class="marquee-band" aria-label="Craft principles ticker">
+      <div class="marquee-track">
+        <span class="marquee-item"><strong>01 /</strong> Type as Hero <span class="marquee-sep">·</span></span>
+        <span class="marquee-item"><strong>02 /</strong> 1px Hairline Depth <span class="marquee-sep">·</span></span>
+        <span class="marquee-item"><strong>03 /</strong> Tactile Paper Grain <span class="marquee-sep">·</span></span>
+        <span class="marquee-item"><strong>04 /</strong> Sticky Split Pacing <span class="marquee-sep">·</span></span>
+        <span class="marquee-item"><strong>05 /</strong> Archival Index Rows <span class="marquee-sep">·</span></span>
+        <span class="marquee-item"><strong>06 /</strong> 60fps Scoped Motion <span class="marquee-sep">·</span></span>
+        <span class="marquee-item"><strong>01 /</strong> Type as Hero <span class="marquee-sep">·</span></span>
+        <span class="marquee-item"><strong>02 /</strong> 1px Hairline Depth <span class="marquee-sep">·</span></span>
+        <span class="marquee-item"><strong>03 /</strong> Tactile Paper Grain <span class="marquee-sep">·</span></span>
+        <span class="marquee-item"><strong>04 /</strong> Sticky Split Pacing <span class="marquee-sep">·</span></span>
+        <span class="marquee-item"><strong>05 /</strong> Archival Index Rows <span class="marquee-sep">·</span></span>
+        <span class="marquee-item"><strong>06 /</strong> 60fps Scoped Motion <span class="marquee-sep">·</span></span>
+      </div>
+    </div>
+
+    <!-- Band 3: The Structural Laws of UI/UX (Interactive Sandboxes) -->
+    <section class="band band--sunken" id="laws">
+      <div class="container">
+        <header class="section-header measure-prose">
+          <span class="font-mono-label">01 / Structural Fundamentals</span>
+          <h2 class="font-display section-header__title">Laws you can test on the page</h2>
+          <p>
+            UI/UX mastery is measurable: reading speed, target acquisition, contrast ratios, and resilience under messy real-world data. Adjust each control below to observe the threshold where usability breaks.
+          </p>
+        </header>
+
+        <div class="editorial-grid">
+          <!-- Sandbox 1: Reading Measure -->
+          <div class="col-span-7 sandbox">
+            <div class="sandbox__header">
+              <div>
+                <span class="font-mono-label">Law 01 · Line Length &amp; Scanning</span>
+                <h3 class="sandbox__title">Prose Measure Controller</h3>
+              </div>
+              <label class="range-control" for="measure-slider">
+                <span>Measure: <strong id="measure-val">62ch</strong></span>
+                <input id="measure-slider" type="range" min="38" max="96" value="62" />
+              </label>
+            </div>
+
+            <div class="sandbox__prose-demo">
+              <p class="sandbox__prose-text" id="measure-text" style="max-width: 62ch;">
+                Typography is the primary delivery mechanism of an interface. When lines stretch past 75 characters, the reader loses the vertical anchor of the left margin during return sweeps. When lines compress below 45 characters, the eye breaks rhythm every four words.
+              </p>
+            </div>
+            <p class="font-mono-label" id="measure-verdict">Status: Optimal scanning zone (56ch–68ch).</p>
+          </div>
+
+          <!-- Sandbox 2: 60-30-10 OKLCH Color Discipline -->
+          <div class="col-span-5 sandbox">
+            <div class="sandbox__header">
+              <div>
+                <span class="font-mono-label">Law 02 · Color Restraint</span>
+                <h3 class="sandbox__title">60-30-10 Token Budget</h3>
+              </div>
+            </div>
+            <p class="measure-narrow">
+              Color signals state and priority, not decoration. Reserve saturated hue for the 10% interactive focal point so primary actions never compete with chrome.
+            </p>
+            <div class="ratio-bar" role="img" aria-label="60 percent canvas, 30 percent structure, 10 percent accent">
+              <div class="ratio-bar__seg ratio-bar__seg--60">60% Canvas</div>
+              <div class="ratio-bar__seg ratio-bar__seg--30">30% Surface</div>
+              <div class="ratio-bar__seg ratio-bar__seg--10">10%</div>
+            </div>
+            <p class="font-mono-label">Contrast: >= 4.5:1 body · >= 3:1 UI borders</p>
+          </div>
+
+          <!-- Sandbox 3: Typographic Role Separation -->
+          <div class="col-span-5 sandbox">
+            <div class="sandbox__header">
+              <div>
+                <span class="font-mono-label">Law 03 · Visual Hierarchy</span>
+                <h3 class="sandbox__title">Three-Voice Type System</h3>
+              </div>
+            </div>
+            <p>
+              AI templates rely on one geometric sans-serif scaled up and bolded. Pairing distinct voices creates immediate hierarchy without shouting:
+            </p>
+            <ul class="specimen-card__list">
+              <li><span>Display Voice</span><span>Instrument Serif · -0.025em</span></li>
+              <li><span>Interface / Prose</span><span>IBM Plex Sans · 1.62 lh</span></li>
+              <li><span>Telemetry / Labels</span><span>IBM Plex Mono · +0.06em</span></li>
+            </ul>
+          </div>
+
+          <!-- Sandbox 4: Edge-Case Resilience -->
+          <div class="col-span-7 sandbox">
+            <div class="sandbox__header">
+              <div>
+                <span class="font-mono-label">Law 04 · Real-World Stress</span>
+                <h3 class="sandbox__title">Design Beyond the Happy Path</h3>
+              </div>
+              <div class="segmented" role="group" aria-label="Edge case state selector">
+                <button class="segmented__btn" type="button" data-edge="happy" aria-pressed="true">Happy</button>
+                <button class="segmented__btn" type="button" data-edge="overflow" aria-pressed="false">38-Char</button>
+                <button class="segmented__btn" type="button" data-edge="empty" aria-pressed="false">Empty</button>
+                <button class="segmented__btn" type="button" data-edge="error" aria-pressed="false">Error</button>
+              </div>
+            </div>
+
+            <div class="edge-box" id="edge-box" aria-live="polite">
+              <div class="edge-box__row">
+                <span class="edge-box__name">Alex Rivera</span>
+                <span class="badge badge--ok">Active</span>
+              </div>
+              <p class="specimen-card__copy">3 active deployments · Last synced 4m ago</p>
+            </div>
+            <p class="font-mono-label" id="edge-note">Layout uses min-width: 0 and overflow-wrap: anywhere to prevent grid blowouts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3B: OKLCH Theme & Contrast Studio -->
+    <section class="band" id="contrast-studio">
+      <div class="container">
+        <header class="section-header measure-prose">
+          <span class="font-mono-label">01B / Live Token Engineering</span>
+          <h2 class="font-display section-header__title">OKLCH Theme &amp; Contrast Studio</h2>
+          <p>
+            Adjust accent hue, accent lightness, and paper warmth in perceptually uniform OKLCH. Contrast ratios update live against WCAG 2.2 AA/AAA thresholds, and you can export the resulting CSS tokens directly.
+          </p>
+        </header>
+
+        <div class="studio-grid">
+          <div class="sandbox">
+            <div class="sandbox__header">
+              <h3 class="sandbox__title">Token Sliders</h3>
+              <button class="btn btn--secondary btn--compact" id="studio-reset" type="button">Reset</button>
+            </div>
+
+            <label class="range-control" for="studio-hue">
+              <span>Accent Hue: <strong id="studio-hue-val">30°</strong></span>
+              <input id="studio-hue" type="range" min="0" max="360" value="30" />
+            </label>
+
+            <label class="range-control" for="studio-light">
+              <span>Accent Lightness: <strong id="studio-light-val">0.545</strong></span>
+              <input id="studio-light" type="range" min="0.32" max="0.72" step="0.005" value="0.545" />
+            </label>
+
+            <label class="range-control" for="studio-warmth">
+              <span>Canvas Chroma: <strong id="studio-warmth-val">0.008</strong></span>
+              <input id="studio-warmth" type="range" min="0" max="0.03" step="0.002" value="0.008" />
+            </label>
+
+            <pre class="code-block" id="studio-css-out"></pre>
+            <button class="btn btn--primary" id="studio-copy" type="button">Copy tokens.css Snippet</button>
+            <span class="font-mono-label" id="studio-copy-msg" aria-live="polite"></span>
+          </div>
+
+          <div class="studio-preview" id="studio-preview">
+            <span class="font-mono-label">Live WCAG Contrast Check</span>
+            <h3 class="font-display" style="font-size: var(--text-h2);">Editorial Surface &amp; Focal CTA</h3>
+            <p class="measure-narrow">
+              Because OKLCH separates perceptual lightness (L) from hue (H), changing the accent hue keeps visual weight predictable—unlike HSL.
+            </p>
+            <button class="studio-preview__btn" id="studio-cta-btn" type="button">Primary Action Sample</button>
+            <div class="studio-metrics">
+              <span class="badge badge--ok" id="studio-contrast-badge">CTA Contrast: 4.8:1 (AA Pass)</span>
+              <span class="font-mono-label" id="studio-text-badge">Body Ink: 14.2:1 (AAA)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: 5-Dimension De-Slop Workbench -->
+    <section class="band band--sunken" id="workbench">
+      <div class="container">
+        <header class="section-header measure-prose">
+          <span class="font-mono-label">02 / De-Slop Protocol</span>
+          <h2 class="font-display section-header__title">Five tells of AI slop, and how to replace them</h2>
+          <p>
+            Treat any generated first draft as raw scaffolding. Audit these five dimensions line by line before shipping.
+          </p>
+        </header>
+
+        <div class="tablist" role="tablist" aria-label="De-Slop audit dimensions">
+          <button class="tab-btn" role="tab" id="tab-layout" aria-selected="true" aria-controls="panel-workbench" data-dim="layout">1. Layout</button>
+          <button class="tab-btn" role="tab" id="tab-color" aria-selected="false" aria-controls="panel-workbench" data-dim="color">2. Color &amp; Depth</button>
+          <button class="tab-btn" role="tab" id="tab-type" aria-selected="false" aria-controls="panel-workbench" data-dim="type">3. Typography</button>
+          <button class="tab-btn" role="tab" id="tab-states" aria-selected="false" aria-controls="panel-workbench" data-dim="states">4. States &amp; Motion</button>
+          <button class="tab-btn" role="tab" id="tab-copy" aria-selected="false" aria-controls="panel-workbench" data-dim="copy">5. UX Microcopy</button>
+        </div>
+
+        <div id="panel-workbench" role="tabpanel" aria-labelledby="tab-layout">
+          <div class="workbench-grid">
+            <div class="diff-panel diff-panel--slop">
+              <span class="badge badge--error">Avoid · Statistical Default</span>
+              <h3 class="sandbox__title" id="wb-slop-title" style="margin-top: var(--space-3);">Centered Hero + 3 Equal Cards</h3>
+              <p id="wb-slop-desc" style="margin-top: var(--space-2); color: var(--ink-secondary);">
+                Every section centers a pill badge, a 3-line headline, and three identical rounded-xl cards stacked back-to-back.
+              </p>
+              <pre class="code-block" id="wb-slop-code">/* Uniform, monotonous cadence */
+.hero { text-align: center; padding: 80px 16px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { border-radius: 16px; padding: 24px; }</pre>
+            </div>
+
+            <div class="diff-panel diff-panel--craft">
+              <span class="badge badge--ok">Ship · Art-Directed Craft</span>
+              <h3 class="sandbox__title" id="wb-craft-title" style="margin-top: var(--space-3);">Asymmetric 12-Col Grid + Alternating Density</h3>
+              <p id="wb-craft-desc" style="margin-top: var(--space-2); color: var(--ink-secondary);">
+                Pair weighted 7/5 splits with full-width hairlines and open typographic bands so the eye rests between dense modules.
+              </p>
+              <pre class="code-block" id="wb-craft-code">/* Weighted editorial rhythm */
+.editorial-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.hero-copy { grid-column: span 7; }
+.hero-specimen { grid-column: span 5; }</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Awwwards Pattern 02 & 03: Sticky Split-Scroll + Editorial Archive Index -->
+    <section class="band" id="archive">
+      <div class="container">
+        <header class="section-header measure-prose">
+          <span class="font-mono-label">02B / Awwwards SOTD Anatomy</span>
+          <h2 class="font-display section-header__title">How award-winning sites break the template</h2>
+          <p>
+            Instead of stacking identical card grids, Site of the Day winners use pinned split-scroll narratives and expandable archival indexes to pace attention.
+          </p>
+        </header>
+
+        <div class="sticky-split" style="margin-bottom: var(--space-16);">
+          <aside class="sticky-split__media">
+            <div class="sticky-frame">
+              <span class="font-mono-label" id="sticky-tag">Chapter 01 · Pinned Context</span>
+              <h3 class="font-display" id="sticky-title" style="font-size: var(--text-h2); margin-top: var(--space-2);">Sticky Split-Scroll</h3>
+              <div class="sticky-frame__preview" id="sticky-preview">
+                <p id="sticky-desc" style="color: var(--ink-secondary); font-size: var(--text-small);">
+                  One column stays anchored via <code>position: sticky</code> while chapters scroll beside it—eliminating disorienting jumps.
+                </p>
+                <div id="sticky-svg-slot">
+                  <svg class="svg-diagram" viewBox="0 0 280 96" aria-hidden="true">
+                    <rect x="10" y="10" width="96" height="76" fill="var(--diagram-fill)" stroke="var(--diagram-signal)" stroke-width="1.5" />
+                    <rect x="18" y="18" width="48" height="8" fill="var(--diagram-signal)" />
+                    <rect x="120" y="10" width="150" height="20" fill="var(--diagram-fill)" stroke="var(--diagram-stroke)" />
+                    <rect x="120" y="38" width="150" height="20" fill="var(--diagram-fill)" stroke="var(--diagram-stroke)" />
+                    <rect x="120" y="66" width="150" height="20" fill="var(--diagram-fill)" stroke="var(--diagram-stroke)" />
+                  </svg>
+                </div>
+                <span class="font-mono-label" id="sticky-rule">CSS: position: sticky; top: 5.5rem;</span>
+              </div>
+            </div>
+          </aside>
+
+          <div class="sticky-split__chapters" id="sticky-chapters">
+            <article class="chapter-card" data-chapter="0" data-active="true" tabindex="0">
+              <div class="chapter-card__num">CHAPTER 01</div>
+              <h3 class="chapter-card__title">Pinned Narrative Pacing</h3>
+              <p class="measure-prose" style="color: var(--ink-secondary);">
+                Keep the primary visual frame anchored on the left while sequential arguments scroll on the right. The user controls pacing with scroll depth instead of clicking through carousels.
+              </p>
+            </article>
+            <article class="chapter-card" data-chapter="1" data-active="false" tabindex="0">
+              <div class="chapter-card__num">CHAPTER 02</div>
+              <h3 class="chapter-card__title">Tactile Print Grain &amp; Hairlines</h3>
+              <p class="measure-prose" style="color: var(--ink-secondary);">
+                A subtle 3% SVG fractal-noise overlay and 1px structural dividers give flat digital canvases the physical weight of editorial print without hurting Lighthouse scores.
+              </p>
+            </article>
+            <article class="chapter-card" data-chapter="2" data-active="false" tabindex="0">
+              <div class="chapter-card__num">CHAPTER 03</div>
+              <h3 class="chapter-card__title">Archival Index Over Card Grids</h3>
+              <p class="measure-prose" style="color: var(--ink-secondary);">
+                Dense catalog rows with monospace indices and expandable drawers communicate authority and curation—zero rounded-xl box clutter.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="archive-index" aria-label="Expandable Awwwards pattern index">
+          <div class="archive-row">
+            <button class="archive-row__trigger" type="button" aria-expanded="false" aria-controls="arch-1">
+              <span class="archive-row__index">01 /</span>
+              <span class="archive-row__name">Type-As-Hero Scale Contrast</span>
+              <span class="archive-row__tag">Typography · 0ms Asset Load</span>
+              <span class="archive-row__chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="archive-row__body" id="arch-1" hidden>
+              Replacing heavy hero stock illustrations with fluid <code>clamp()</code> display typography cuts Largest Contentful Paint (LCP) while establishing an unmistakable editorial voice.
+            </div>
+          </div>
+
+          <div class="archive-row">
+            <button class="archive-row__trigger" type="button" aria-expanded="false" aria-controls="arch-2">
+              <span class="archive-row__index">02 /</span>
+              <span class="archive-row__name">Velocity-Aware Kinetic Marquee</span>
+              <span class="archive-row__tag">Motion · Pause-on-Hover</span>
+              <span class="archive-row__chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="archive-row__body" id="arch-2" hidden>
+              Infinite ribbons inject horizontal rhythm between static sections. Always pause on hover, animate only <code>transform: translateX()</code>, and unwrap into a static wrap-grid under <code>prefers-reduced-motion</code>.
+            </div>
+          </div>
+
+          <div class="archive-row">
+            <button class="archive-row__trigger" type="button" aria-expanded="false" aria-controls="arch-3">
+              <span class="archive-row__index">03 /</span>
+              <span class="archive-row__name">Monumental Display Footer</span>
+              <span class="archive-row__tag">Architecture · High-Contrast Anchor</span>
+              <span class="archive-row__chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="archive-row__body" id="arch-3" hidden>
+              Award-winning sites end with an inverted, full-bleed typographic wordmark and a clean multi-column directory rather than a cramped 1-line copyright bar.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4B: Signature Craft Lab (Fable 5.2 SVG Instrument + CSS-Var Physics) -->
+    <section class="band band--sunken" id="signature-lab">
+      <div class="container">
+        <header class="section-header measure-prose">
+          <span class="font-mono-label">02C / Fable-Grade Signature Instrument</span>
+          <h2 class="font-display section-header__title">Engraved Vernier Type-Scale Dial</h2>
+          <p>
+            Inspired by interactive engineering instruments: drag the hairline cursor or use arrow keys across the graded SVG scale to drive live modular typography ratios via a single CSS custom property (<code>--scale-ratio</code>).
+          </p>
+        </header>
+
+        <div class="editorial-grid">
+          <div class="col-span-7 sandbox">
+            <div class="sandbox__header">
+              <div>
+                <span class="font-mono-label">Interactive SVG Instrument</span>
+                <h3 class="sandbox__title">Modular Ratio: <strong id="vernier-readout">1.250</strong> <span class="font-mono-label" id="vernier-name">(Major Third)</span></h3>
+              </div>
+              <div class="segmented" role="group" aria-label="Type scale ratio presets">
+                <button class="segmented__btn" type="button" data-ratio="1.125">1.125</button>
+                <button class="segmented__btn" type="button" data-ratio="1.250" aria-pressed="true">1.250</button>
+                <button class="segmented__btn" type="button" data-ratio="1.414">1.414</button>
+                <button class="segmented__btn" type="button" data-ratio="1.618">1.618</button>
+              </div>
+            </div>
+
+            <div class="vernier-instrument" id="vernier-instrument" tabindex="0" role="slider" aria-label="Modular type scale ratio" aria-valuemin="1.125" aria-valuemax="1.618" aria-valuenow="1.250">
+              <svg class="vernier-svg" id="vernier-svg" viewBox="0 0 680 130" aria-hidden="true">
+                <rect x="1" y="10" width="678" height="110" rx="3" class="vernier-stock" />
+                <g id="vernier-ticks"></g>
+                <g id="vernier-cursor" transform="translate(200, 0)">
+                  <rect x="-18" y="4" width="36" height="122" rx="2" class="vernier-glass" />
+                  <line x1="0" y1="4" x2="0" y2="126" class="vernier-hairline" />
+                </g>
+              </svg>
+            </div>
+            <p class="font-mono-label">Drag cursor or press ArrowLeft / ArrowRight (Shift for fine 0.005 steps).</p>
+          </div>
+
+          <div class="col-span-5 sandbox tilt-surface">
+            <div class="sandbox__header">
+              <div>
+                <span class="font-mono-label">Live CSS-Variable Output</span>
+                <h3 class="sandbox__title">Cascade Specimen</h3>
+              </div>
+            </div>
+            <div class="cascade-specimen" id="cascade-specimen" style="--scale-ratio: 1.25;">
+              <div class="cascade-specimen__display font-display">Display Heading</div>
+              <div class="cascade-specimen__h2 font-display">Section Subhead</div>
+              <div class="cascade-specimen__body">Body prose stays anchored at 1rem while headings scale proportionally by <code id="cascade-formula">1rem × 1.250³</code>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: 9-Pass Pre-Ship Audit Checklist -->
+    <section class="band" id="checklist">
+      <div class="container editorial-grid">
+        <div class="col-span-5">
+          <span class="font-mono-label">03 / Pre-Ship Gate</span>
+          <h2 class="font-display section-header__title">The 9-Pass De-Slop Audit</h2>
+          <p class="measure-narrow" style="color: var(--ink-secondary); margin-bottom: var(--space-6);">
+            Complete all nine passes before marking a build done. Progress is saved locally in your browser, or copy the ruleset directly into your project's <code>DESIGN.md</code>.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+            <button class="btn btn--primary" id="copy-design-md" type="button">Copy DESIGN.md Ruleset</button>
+            <button class="btn btn--secondary" id="certify-build" type="button">Stamp Craft Seal</button>
+          </div>
+          <p class="font-mono-label" id="copy-status" style="margin-top: var(--space-3);" aria-live="polite"></p>
+
+          <!-- SVG feTurbulence Rubber Stamp -->
+          <div class="cert-stamp-wrap" id="cert-stamp-wrap" data-stamped="false" aria-hidden="true">
+            <svg class="cert-stamp" viewBox="0 0 240 96">
+              <defs>
+                <filter id="stamp-roughness" x="-10%" y="-10%" width="120%" height="120%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+              </defs>
+              <g filter="url(#stamp-roughness)">
+                <rect x="6" y="6" width="228" height="84" rx="4" class="cert-stamp__frame" />
+                <rect x="11" y="11" width="218" height="74" rx="2" class="cert-stamp__inner" />
+                <text x="120" y="44" text-anchor="middle" class="cert-stamp__title">CRAFT VERIFIED</text>
+                <text x="120" y="68" text-anchor="middle" class="cert-stamp__sub">ATELIER · 0 SLOP · OKLCH</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="col-span-7">
+          <div class="checklist-progress">
+            <span class="font-mono-label">Audit Score: <strong id="audit-score">0 / 9</strong></span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="audit-fill"></div>
+            </div>
+            <button class="btn btn--secondary btn--compact" id="reset-audit" type="button">Reset</button>
+          </div>
+
+          <ul class="checklist" id="audit-list">
+            <li class="checklist__item" data-id="1"><input type="checkbox" id="chk-1" /><label for="chk-1"><span class="checklist__title">1. Zero hardcoded hex literals</span><span class="checklist__desc">All surfaces, borders, and text consume semantic CSS variables (OKLCH).</span></label></li>
+            <li class="checklist__item" data-id="2"><input type="checkbox" id="chk-2" /><label for="chk-2"><span class="checklist__title">2. Font role separation</span><span class="checklist__desc">Display headings, body prose, and metadata telemetry use distinct typographic roles—never one uniform sans.</span></label></li>
+            <li class="checklist__item" data-id="3"><input type="checkbox" id="chk-3" /><label for="chk-3"><span class="checklist__title">3. Prose measure locked (56ch–68ch)</span><span class="checklist__desc">Long-form copy never stretches edge-to-edge across wide viewports.</span></label></li>
+            <li class="checklist__item" data-id="4"><input type="checkbox" id="chk-4" /><label for="chk-4"><span class="checklist__title">4. Asymmetric &amp; alternating section rhythm</span><span class="checklist__desc">No three identical 3-column card grids stacked consecutively.</span></label></li>
+            <li class="checklist__item" data-id="5"><input type="checkbox" id="chk-5" /><label for="chk-5"><span class="checklist__title">5. Quiet chrome, 10% accent budget</span><span class="checklist__desc">No purple-blue mesh gradients, neon glows, or decorative blur shadows.</span></label></li>
+            <li class="checklist__item" data-id="6"><input type="checkbox" id="chk-6" /><label for="chk-6"><span class="checklist__title">6. Scoped GPU motion + reduced-motion</span><span class="checklist__desc">Zero unscoped all-property transitions; only explicit properties animated with <code>prefers-reduced-motion</code> honored.</span></label></li>
+            <li class="checklist__item" data-id="7"><input type="checkbox" id="chk-7" /><label for="chk-7"><span class="checklist__title">7. Edge-case &amp; empty states designed</span><span class="checklist__desc">Tested with 38+ char strings, zero-data states, and explicit error recovery.</span></label></li>
+            <li class="checklist__item" data-id="8"><input type="checkbox" id="chk-8" /><label for="chk-8"><span class="checklist__title">8. Keyboard &amp; WCAG AA contrast parity</span><span class="checklist__desc">Clear <code>:focus-visible</code> rings and >= 4.5:1 text contrast in both Light and Dark modes.</span></label></li>
+            <li class="checklist__item" data-id="9"><input type="checkbox" id="chk-9" /><label for="chk-9"><span class="checklist__title">9. Concrete, human microcopy</span><span class="checklist__desc">Zero emoji bullets or breathless AI hype clichés.</span></label></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="monument-footer">
+    <div class="container">
+      <div class="monument-footer__wordmark">Atelier.</div>
+      <div class="monument-footer__grid">
+        <div>
+          <p class="measure-narrow">
+            Craft Specimen 01 — An interactive study in UI/UX fundamentals, Awwwards editorial architecture, and anti-slop discipline.
+          </p>
+        </div>
+        <div>
+          <p class="font-mono-label monument-footer__heading">Sections</p>
+          <p><a href="#laws">Structural Laws</a></p>
+          <p><a href="#workbench">De-Slop Workbench</a></p>
+          <p><a href="#archive">Awwwards Anatomy</a></p>
+          <p><a href="#checklist">9-Pass Audit</a></p>
+        </div>
+        <div>
+          <p class="font-mono-label monument-footer__heading">Shortcuts</p>
+          <p>Press [G] for 12-col grid</p>
+          <p><a href="#top">Back to top ↑</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Cmd+K Command Palette -->
+  <dialog class="palette-dialog" id="cmd-palette" aria-label="Command Palette">
+    <div class="palette-head">
+      <span class="font-mono-label">CMD</span>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Jump to section, toggle theme, or open Case Study..." autocomplete="off" />
+      <button class="btn btn--secondary btn--compact" id="palette-close" type="button">Esc</button>
+    </div>
+    <ul class="palette-list" id="palette-list" role="listbox" aria-label="Commands"></ul>
+  </dialog>
+
+  <script defer src="./src/scripts/app.js"></script>
+</body>
+</html>

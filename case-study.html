@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case Study 01 — Atelier Fixed-Scope Build &amp; Architecture</title>
+  <meta name="description" content="A second-route editorial case study and interactive fixed-scope sprint calculator built on the Atelier OKLCH design system." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/layout.css" />
+  <link rel="stylesheet" href="./src/styles/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div class="grid-overlay" id="grid-overlay" data-visible="false" aria-hidden="true">
+    <div class="container grid-overlay__inner">
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+      <div class="grid-overlay__col"></div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <a class="masthead__brand" href="./index.html">
+        <span class="masthead__title">Atelier</span>
+        <span class="font-mono-label">Case Study 01</span>
+      </a>
+
+      <nav class="masthead__nav" aria-label="Primary sections">
+        <a href="./index.html">← Specimen 01</a>
+        <a href="#scope-calc">Scope Calculator</a>
+        <a href="#deliverables">Deliverables</a>
+        <a href="./components.html">Components</a>
+        <a href="./prompt-lab.html">Prompt Lab →</a>
+      </nav>
+
+      <div class="masthead__controls">
+        <button class="btn btn--secondary btn--compact" id="print-proof" type="button" title="Print Tear-Sheet Proof">
+          Print Proof
+        </button>
+        <button class="btn btn--secondary btn--compact" id="open-palette" type="button" title="Open Command Palette (Ctrl+K or /)">
+          Cmd+K
+        </button>
+        <button class="btn btn--secondary btn--compact" id="toggle-grid" type="button" aria-pressed="false" title="Toggle 12-column grid overlay (G)">
+          Grid [G]
+        </button>
+        <button class="btn btn--secondary btn--compact" id="toggle-theme" type="button" aria-pressed="false">
+          Dark Ink
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="band">
+      <div class="container editorial-grid">
+        <div class="col-span-7">
+          <div class="hero__eyebrow">
+            <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+            <span class="font-mono-label">Production Case Study · 10-Day Sprint</span>
+          </div>
+          <h1 class="font-display hero__title">
+            Cutting checkout latency to <em>40ms</em> without a framework.
+          </h1>
+          <p class="hero__lead measure-prose">
+            Built with the exact same OKLCH token sheet and 12-column editorial grid as Specimen 01—demonstrating how one disciplined design system scales across distinct product pages.
+          </p>
+          <div class="hero__metrics">
+            <div>
+              <div class="metric__value">40ms</div>
+              <div class="metric__label">Input-to-paint budget</div>
+            </div>
+            <div>
+              <div class="metric__value">100 / 100</div>
+              <div class="metric__label">Lighthouse accessibility</div>
+            </div>
+            <div>
+              <div class="metric__value">0 KB</div>
+              <div class="metric__label">Runtime framework overhead</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="col-span-5">
+          <div class="specimen-shell">
+            <div class="specimen-shell__bar">
+              <span class="font-mono-label">Sprint Summary</span>
+              <span class="badge badge--ok" id="scope-status">Standard Sprint</span>
+            </div>
+            <div class="specimen-stage">
+              <div class="specimen-card">
+                <div class="specimen-card__tag">Estimated Delivery</div>
+                <div class="specimen-card__heading" id="scope-days">5 Days</div>
+                <p class="specimen-card__copy">Includes semantic HTML, OKLCH tokens, WCAG AA verification, and studio-lint pass.</p>
+                <ul class="specimen-card__list">
+                  <li><span>Fixed Investment</span><span id="scope-price">$2,400</span></li>
+                  <li><span>Browser Matrix</span><span>1440px + 375px</span></li>
+                </ul>
+                <a class="btn btn--primary" href="#scope-calc" style="width: 100%;">Configure Modules Below</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band band--sunken" id="scope-calc">
+      <div class="container editorial-grid">
+        <div class="col-span-5">
+          <span class="font-mono-label">01 / Fixed-Scope Configurator</span>
+          <h2 class="font-display section-header__title">Select build modules</h2>
+          <p class="measure-narrow" style="color: var(--ink-secondary);">
+            Toggle deliverables to calculate sprint duration and fixed scope in real time. Base foundation (5 days / $2,400) includes tokens, grid, and accessibility QA.
+          </p>
+        </div>
+
+        <div class="col-span-7">
+          <ul class="checklist">
+            <li class="checklist__item">
+              <input type="checkbox" id="mod-1" data-scope-days="2" data-scope-cost="900" checked />
+              <label for="mod-1">
+                <span class="checklist__title">Custom OKLCH Theme &amp; Dark Mode Parity (+2 days · +$900)</span>
+                <span class="checklist__desc">Light/dark semantic token pairs verified at >= 4.5:1 contrast.</span>
+              </label>
+            </li>
+            <li class="checklist__item">
+              <input type="checkbox" id="mod-2" data-scope-days="3" data-scope-cost="1400" />
+              <label for="mod-2">
+                <span class="checklist__title">Interactive SVG Instrument or Configurator (+3 days · +$1,400)</span>
+                <span class="checklist__desc">Bespoke pointer + keyboard interactive diagram with reduced-motion fallback.</span>
+              </label>
+            </li>
+            <li class="checklist__item">
+              <input type="checkbox" id="mod-3" data-scope-days="2" data-scope-cost="850" />
+              <label for="mod-3">
+                <span class="checklist__title">Multi-Page Editorial Index &amp; Command Palette (+2 days · +$850)</span>
+                <span class="checklist__desc">Shared Cmd+K navigation, expandable archive rows, and zero-JS fallback.</span>
+              </label>
+            </li>
+            <li class="checklist__item">
+              <input type="checkbox" id="mod-4" data-scope-days="3" data-scope-cost="1200" />
+              <label for="mod-4">
+                <span class="checklist__title">Multi-Viewport UX Audit &amp; Hard-Lint Gate (+3 days · +$1,200)</span>
+                <span class="checklist__desc">1440px + 375px browser verification, edge-case testing, and studio-lint pass.</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="deliverables">
+      <div class="container">
+        <header class="section-header measure-prose">
+          <span class="font-mono-label">02 / Technical Deliverables</span>
+          <h2 class="font-display section-header__title">Every sprint ships with</h2>
+          <svg class="svg-diagram" viewBox="0 0 600 84" aria-label="40ms Input to Paint Architecture Pipeline">
+            <rect x="12" y="18" width="124" height="48" fill="var(--diagram-fill)" stroke="var(--diagram-stroke)" />
+            <text x="74" y="40" text-anchor="middle" fill="var(--ink-primary)" font-family="var(--font-mono)" font-size="11">Semantic HTML</text>
+            <text x="74" y="56" text-anchor="middle" fill="var(--ink-blueprint)" font-family="var(--font-mono)" font-size="10">0ms Parse</text>
+            <line x1="136" y1="42" x2="164" y2="42" stroke="var(--diagram-signal)" stroke-width="1.5" />
+            <rect x="164" y="18" width="124" height="48" fill="var(--diagram-fill)" stroke="var(--diagram-stroke)" />
+            <text x="226" y="40" text-anchor="middle" fill="var(--ink-primary)" font-family="var(--font-mono)" font-size="11">OKLCH Tokens</text>
+            <text x="226" y="56" text-anchor="middle" fill="var(--ink-blueprint)" font-family="var(--font-mono)" font-size="10">12ms Style</text>
+            <line x1="288" y1="42" x2="316" y2="42" stroke="var(--diagram-signal)" stroke-width="1.5" />
+            <rect x="316" y="18" width="124" height="48" fill="var(--diagram-fill)" stroke="var(--diagram-stroke)" />
+            <text x="378" y="40" text-anchor="middle" fill="var(--ink-primary)" font-family="var(--font-mono)" font-size="11">Deferred IIFE</text>
+            <text x="378" y="56" text-anchor="middle" fill="var(--ink-blueprint)" font-family="var(--font-mono)" font-size="10">18ms Hydrate</text>
+            <line x1="440" y1="42" x2="468" y2="42" stroke="var(--diagram-signal)" stroke-width="1.5" />
+            <rect x="468" y="18" width="120" height="48" fill="var(--ink-blueprint-bg)" stroke="var(--diagram-signal)" stroke-width="1.5" />
+            <text x="528" y="40" text-anchor="middle" fill="var(--ink-primary)" font-family="var(--font-mono)" font-size="11">First Paint</text>
+            <text x="528" y="56" text-anchor="middle" fill="var(--diagram-signal)" font-family="var(--font-mono)" font-size="10">&lt;= 40ms Total</text>
+          </svg>
+        </header>
+
+        <div class="archive-index">
+          <div class="archive-row">
+            <button class="archive-row__trigger" type="button" aria-expanded="false" aria-controls="del-1">
+              <span class="archive-row__index">01 /</span>
+              <span class="archive-row__name">Zero-Hex OKLCH Token Sheet</span>
+              <span class="archive-row__tag">tokens.css · Light + Dark</span>
+              <span class="archive-row__chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="archive-row__body" id="del-1" hidden>
+              All surfaces, borders, and semantic states are defined in perceptually uniform OKLCH custom properties—zero hardcoded hex literals.
+            </div>
+          </div>
+          <div class="archive-row">
+            <button class="archive-row__trigger" type="button" aria-expanded="false" aria-controls="del-2">
+              <span class="archive-row__index">02 /</span>
+              <span class="archive-row__name">Resilient Edge-Case Components</span>
+              <span class="archive-row__tag">Loading · Empty · Error · 38+ Chars</span>
+              <span class="archive-row__chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="archive-row__body" id="del-2" hidden>
+              Every card, table, and interactive control is stress-tested for long strings, empty states, and keyboard-only navigation.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="monument-footer">
+    <div class="container">
+      <div class="monument-footer__wordmark">Atelier.</div>
+      <div class="monument-footer__grid">
+        <div>
+          <p class="measure-narrow">
+            Case Study 01 — Built on the shared Atelier design system with zero build dependencies.
+          </p>
+        </div>
+        <div>
+          <p class="font-mono-label monument-footer__heading">Pages</p>
+          <p><a href="./index.html">Specimen 01 (Home)</a></p>
+          <p><a href="./case-study.html">Case Study 01</a></p>
+        </div>
+        <div>
+          <p class="font-mono-label monument-footer__heading">Shortcuts</p>
+          <p>Press [Cmd+K] or [/] for palette</p>
+          <p>Press [G] for 12-col grid</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="palette-dialog" id="cmd-palette" aria-label="Command Palette">
+    <div class="palette-head">
+      <span class="font-mono-label">CMD</span>
+      <input class="palette-input" id="palette-input" type="text" placeholder="Jump to section, toggle theme, or return to Specimen 01..." autocomplete="off" />
+      <button class="btn btn--secondary btn--compact" id="palette-close" type="button">Esc</button>
+    </div>
+    <ul class="palette-list" id="palette-list" role="listbox" aria-label="Commands"></ul>
+  </dialog>
+
+  <script defer src="./src/scripts/app.js"></script>
+</body>
+</html>
